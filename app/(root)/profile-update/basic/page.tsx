@@ -8,7 +8,6 @@ import { isAuthenticated } from "@/utils/auth";
 import Input from "@/components/Input";
 import Button from "@/components/Button";
 import ProfileUpdateLayout from "@/components/ProfileUpdateLayout";
-import { is } from "date-fns/locale";
 
 interface FormValues {
         profile_image: File | null;
@@ -148,13 +147,15 @@ const UpdateProfileBasic = () => {
                                                 <div className="flex flex-col gap-2">
                                                         <label className="font-semibold text-white-1">Profile Image</label>
                                                         {profileImagePreview && (
-                                                                <Image
-                                                                        src={profileImagePreview}
-                                                                        alt="Profile Preview"
-                                                                        width={100}
-                                                                        height={100}
-                                                                        className="rounded-full object-cover"
-                                                                />
+                                                                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full">
+                                                                        <Image
+                                                                                src={profileImagePreview}
+                                                                                alt="Profile Preview"
+                                                                                fill
+                                                                                sizes="96px"
+                                                                                className="object-cover"
+                                                                        />
+                                                                </div>
                                                         )}
                                                         <input type="file" name="profile_image" onChange={handleFileChange} />
                                                 </div>

@@ -204,19 +204,23 @@ function CompatibilityDashboard({
                                                                 Generate New Analysis
                                                         </button>
                                                 </div>
-                                        ) : data.analysis_status === "pending" || data.analysis_status === "processing" ? null : data.analysis_status === "failed" && !data.analysis_retryable ? (
-                                                <p role="status" className="mt-5 text-sm text-[#355d8c]">Analysis is unavailable right now. Please try again later.</p>
-                                        ) : (
+                                        ) : data.analysis_status === "pending" || data.analysis_status === "processing" ? null : (
                                                 <div className="mt-5">
                                                         {data.analysis_status === "failed" && (
-                                                                <p role="status" className="mb-3 text-sm text-[#355d8c]">We couldn&apos;t generate the analysis. You can try again.</p>
+                                                                <p role="status" className="mb-3 text-sm text-[#355d8c]">
+                                                                        {data.analysis_retryable
+                                                                                ? "We couldn't generate the analysis. You can try again."
+                                                                                : "Analysis is unavailable right now. You can request another attempt."}
+                                                                </p>
                                                         )}
                                                         {retryWait > 0 && (
                                                                 <p className="mb-3 text-sm text-[#355d8c]">Please wait {retryWait} seconds before trying again.</p>
                                                         )}
                                                         <button
                                                                 type="button"
-                                                                onClick={() => onRequestAnalysis()}
+                                                                onClick={() => onRequestAnalysis(
+                                                                        data.analysis_status === "failed" && !data.analysis_retryable,
+                                                                )}
                                                                 disabled={analysisSubmitting || retryWait > 0}
                                                                 className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#2879ef] px-4 py-2 text-sm font-semibold text-white-1 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
                                                         >

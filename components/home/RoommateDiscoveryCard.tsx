@@ -52,7 +52,7 @@ export default function RoommateDiscoveryCard({ mate }: RoommateDiscoveryCardPro
   const initials = firstName.charAt(0).toUpperCase();
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white-1 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white-1 shadow-none transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-none">
       <Link href={`/roommates/${mate.slug}`} className="relative flex flex-col h-full">
         {/* Profile Photograph Container */}
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-slate-100 to-blue-50">
